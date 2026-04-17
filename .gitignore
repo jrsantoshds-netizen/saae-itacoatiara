@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+db.sqlite3
+*.sqlite3
+.env
+images/relatorio_*.pdf
+relatorio_*.pdf
+core/migrations/__pycache__/
+core/__pycache__/
+saae_project/__pycache__/
+modulos/__pycache__/
+*.pyc
+venv/
+.venv/

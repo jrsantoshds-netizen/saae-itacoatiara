@@ -1,0 +1,182 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #222;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #004f7a;
+  color: white;
+}
+
+.brand a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.main-nav a.logout {
+  margin-left: 40px;
+  color: #ffdddd;
+}
+
+.page-content {
+  max-width: 1120px;
+  margin: 30px auto;
+  padding: 0 16px 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.auth-card h1,
+.page-card h1,
+.dashboard-card h2,
+.metric-card h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d9e6;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background-color: #0077b6;
+  color: white;
+  font-size: 1rem;
+}
+
+button.danger {
+  background-color: #d62828;
+}
+
+button:hover {
+  opacity: 0.95;
+}
+
+.auth-actions,
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth-actions a {
+  color: #0077b6;
+  text-decoration: none;
+}
+
+.auth-actions a:hover {
+  text-decoration: underline;
+}
+
+.flash-container {
+  margin-bottom: 16px;
+}
+
+.flash {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  color: #1e293b;
+}
+
+.flash-success {
+  background: #d1fae5;
+}
+
+.flash-warning {
+  background: #fef3c7;
+}
+
+.flash-danger {
+  background: #fee2e2;
+}
+
+.flash-info {
+  background: #e0f2fe;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e8edf5;
+  text-align: left;
+}
+
+table th {
+  background: #f5f9ff;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.metric-card {
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  padding: 16px 0;
+  color: #64748b;
+}

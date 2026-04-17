@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - SAAE{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+  <section class="card dashboard-card">
+    <h2>Bem-vindo, {{ request.user.username }}!</h2>
+    <p>Use a navegação acima para gerenciar o sistema interno.</p>
+  </section>
+  <section class="card metric-card">
+    <h3>Produtos</h3>
+    <strong>{{ products_count }}</strong>
+  </section>
+  <section class="card metric-card">
+    <h3>Movimentações</h3>
+    <strong>{{ movements_count }}</strong>
+  </section>
+  <section class="card metric-card">
+    <h3>Usuários</h3>
+    <strong>{{ users_count }}</strong>
+  </section>
+</div>
+{% endblock %}

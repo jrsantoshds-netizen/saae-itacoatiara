@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Estoque - SAAE{% endblock %}
+{% block content %}
+<div class="card page-card">
+  <h1>Controle de Estoque</h1>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      <label>{{ form.product.label }}</label>
+      {{ form.product }}
+    </div>
+    <div>
+      <label>Estoque atual</label>
+      <input type="text" value="{{ current_stock }}" disabled />
+    </div>
+    <div>
+      <label>{{ form.quantidade.label }}</label>
+      {{ form.quantidade }}
+    </div>
+    <div>
+      <label>{{ form.recebedor.label }}</label>
+      {{ form.recebedor }}
+    </div>
+    <div class="full-width">
+      <label>{{ form.observacao.label }}</label>
+      {{ form.observacao }}
+    </div>
+    <div class="action-buttons full-width">
+      <button type="submit" name="action" value="entrada">Registrar entrada</button>
+      <button type="submit" name="action" value="saida" class="danger">Registrar saída</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

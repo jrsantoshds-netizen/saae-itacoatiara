@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Recibos - SAAE{% endblock %}
+{% block content %}
+<div class="card page-card">
+  <h1>Recibos</h1>
+  {% if recibos %}
+  <table>
+    <thead>
+      <tr>
+        <th>Número</th>
+        <th>Produto</th>
+        <th>Quantidade</th>
+        <th>Usuário</th>
+        <th>Recebedor</th>
+        <th>Observação</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recibo in recibos %}
+      <tr>
+        <td>{{ recibo.numero_recibo }}</td>
+        <td>{{ recibo.produto }}</td>
+        <td>{{ recibo.quantidade }}</td>
+        <td>{{ recibo.usuario }}</td>
+        <td>{{ recibo.recebedor }}</td>
+        <td>{{ recibo.observacao|default:'-' }}</td>
+        <td>{{ recibo.data|date:"d/m/Y H:i:s" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Nenhum recibo cadastrado ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}

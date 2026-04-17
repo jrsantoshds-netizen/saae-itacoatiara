@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Produtos - SAAE{% endblock %}
+{% block content %}
+<div class="card page-card">
+  <h1>Cadastro de Produtos</h1>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      <label>{{ form.name_produto.label }}</label>
+      {{ form.name_produto }}
+    </div>
+    <div>
+      <label>{{ form.tipo_produto.label }}</label>
+      {{ form.tipo_produto }}
+    </div>
+    <div>
+      <label>{{ form.categoria_produto.label }}</label>
+      {{ form.categoria_produto }}
+    </div>
+    <div>
+      <label>{{ form.estoque_minimo.label }}</label>
+      {{ form.estoque_minimo }}
+    </div>
+    <div class="full-width">
+      <label>{{ form.observacao_produto.label }}</label>
+      {{ form.observacao_produto }}
+    </div>
+    <div class="full-width">
+      <button type="submit">Cadastrar produto</button>
+    </div>
+  </form>
+</div>
+<div class="card page-card">
+  <h1>Produtos cadastrados</h1>
+  {% if products %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th>Categoria</th>
+        <th>Estoque mín.</th>
+        <th>Observação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for produto in products %}
+      <tr>
+        <td>{{ produto.id }}</td>
+        <td>{{ produto.name_produto }}</td>
+        <td>{{ produto.tipo_produto }}</td>
+        <td>{{ produto.categoria_produto }}</td>
+        <td>{{ produto.estoque_minimo }}</td>
+        <td>{{ produto.observacao_produto|default:'-' }}</td>
+        <td>
+          <form method="post" action="{% url 'delete_product' product_id=produto.id %}" onsubmit="return confirm('Excluir este produto?');">
+            {% csrf_token %}
+            <button type="submit" class="danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Nenhum produto cadastrado ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Cadastro - SAAE{% endblock %}
+{% block content %}
+<div class="card auth-card">
+  <h1>Cadastro</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Usuário</label>
+    {{ form.username }}
+    <label>Email</label>
+    {{ form.email }}
+    <label>Senha</label>
+    {{ form.password1 }}
+    <label>Confirmar senha</label>
+    {{ form.password2 }}
+    <button type="submit">Cadastrar</button>
+  </form>
+  <div class="auth-actions">
+    <a href="{% url 'login' %}">Voltar ao login</a>
+  </div>
+</div>
+{% endblock %}
